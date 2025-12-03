@@ -53,7 +53,7 @@ public class ResetPasswordTelemetry(
             return;
 
         if (disposing)
-            telemetryService!.Dispose();
+            telemetryService?.Dispose();
 
         disposed = true;
     }

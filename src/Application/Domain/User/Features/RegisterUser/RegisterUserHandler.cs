@@ -1,14 +1,14 @@
 using Domain.User;
 using Microsoft.AspNetCore.Identity;
 using SharedKernel;
+using Silverback.Messaging.Publishing;
 using Thiagosza.Mediator.Core.Interfaces;
-using Thiagosza.RabbitMq.Core.Interfaces;
 
 namespace Application.Domain.User.Features.RegisterUser;
 
 public class RegisterUserHandler(
     UserManager<UserDomain> userManager,
-    IRabbitMqPublisher publisher,
+    IPublisher publisher,
     RegisterUserTelemetry telemetry
 ) : IRequestHandler<RegisterUserCommand, Result<RegisterUserResponse>>
 {
@@ -26,7 +26,7 @@ public class RegisterUserHandler(
         if (result.Succeeded)
         {
             var message = new RegisterUserMessage(user.Email, user.Name, DateTime.Now.Year.ToString());
-            await publisher.PublishAsync(message, cancellationToken);
+            await publisher.PublishAsync(message);
             telemetry.MarkUserRegistered(user);
 
             return Result.Success((RegisterUserResponse)user);

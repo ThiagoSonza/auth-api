@@ -1,14 +1,14 @@
 using Domain.User;
 using Microsoft.AspNetCore.Identity;
 using SharedKernel;
+using Silverback.Messaging.Publishing;
 using Thiagosza.Mediator.Core.Interfaces;
-using Thiagosza.RabbitMq.Core.Interfaces;
 
 namespace Application.Domain.Password.Features.ForgotPassword;
 
 public class ForgotPasswordHandler(
     UserManager<UserDomain> userManager,
-    IRabbitMqPublisher publisher,
+    IPublisher publisher,
     ForgotPasswordTelemetry telemetry
 ) : IRequestHandler<ForgotPasswordCommand, Result<string>>
 {
@@ -30,7 +30,7 @@ public class ForgotPasswordHandler(
         var token = await userManager.GeneratePasswordResetTokenAsync(user);
 
         var message = new ForgotPasswordMessage(user.Id, user.Name!, user.Email!, token);
-        await publisher.PublishAsync(message, cancellationToken);
+        await publisher.PublishAsync(message);
         telemetry.MarkEmailSent(user);
 
         return Result.Success("Email de redefinição de senha enviado com sucesso");

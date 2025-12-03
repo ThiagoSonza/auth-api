@@ -2,6 +2,7 @@ using Api.Extensions;
 using Api.Extensions.CustomProblemDetails;
 using Api.Extensions.Swagger;
 using Api.Extensions.Telemetry;
+using Api.Extensions.Kafka;
 using Thiagosza.Mediator.Core.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,7 +20,7 @@ builder.Services.RegisterServices();
 builder.Services.AddMediator();
 builder.Services.AddValidators();
 builder.Services.AddTelemetry(builder.Host);
-builder.Services.AddRabbitMq();
+builder.Services.AddKafka();
 
 var app = builder.Build();
 app.MapEndpoints();

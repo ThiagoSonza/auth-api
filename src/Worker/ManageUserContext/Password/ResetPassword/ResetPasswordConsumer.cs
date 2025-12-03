@@ -1,15 +1,13 @@
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Thiagosza.RabbitMq.Core.Interfaces;
 using Worker.Services;
 
 namespace Worker.ManageUserContext.Password.ResetPassword;
 
 public class ResetPasswordConsumer(
     IEmailSender emailSender,
-    ResetPasswordTelemetry telemetry
-) : IMessageHandler<ResetPasswordMessage>
+    ResetPasswordTelemetry telemetry)
 {
-    public async Task HandleAsync(ResetPasswordMessage message, CancellationToken cancellationToken)
+    public async Task HandleAsync(ResetPasswordMessage message)
     {
         telemetry.ReceivedMessage(message);
 

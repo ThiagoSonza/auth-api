@@ -2,7 +2,6 @@ using System.Net;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Options;
 using SharedKernel;
-using Thiagosza.RabbitMq.Core.Interfaces;
 using Worker.Services;
 
 namespace Worker.ManageUserContext.User.ConfirmEmail;
@@ -10,8 +9,7 @@ namespace Worker.ManageUserContext.User.ConfirmEmail;
 public class ResendConfirmationConsumer(
     IEmailSender emailSender,
     IOptions<AppSettings> settings,
-    ResendConfirmationTelemetry telemetry
-) : IMessageHandler<ResendConfirmationMessage>
+    ResendConfirmationTelemetry telemetry)
 {
     private readonly UrlOptions urlOptions = settings.Value.Urls;
 

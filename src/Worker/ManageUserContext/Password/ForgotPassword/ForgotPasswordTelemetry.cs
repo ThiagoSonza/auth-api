@@ -53,7 +53,7 @@ public class ForgotPasswordTelemetry(
             return;
 
         if (disposing)
-            telemetryService!.Dispose();
+            telemetryService?.Dispose();
 
         disposed = true;
     }

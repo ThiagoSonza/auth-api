@@ -1,14 +1,14 @@
 using Domain.User;
 using Microsoft.AspNetCore.Identity;
 using SharedKernel;
+using Silverback.Messaging.Publishing;
 using Thiagosza.Mediator.Core.Interfaces;
-using Thiagosza.RabbitMq.Core.Interfaces;
 
 namespace Application.Domain.Email.Features.ResendConfirmationEmail;
 
 public class ResendConfirmationHandler(
     UserManager<UserDomain> userManager,
-    IRabbitMqPublisher publisher,
+    IPublisher publisher,
     ResendConfirmationTelemetry telemetry
     ) : IRequestHandler<ResendConfirmationEmailCommand, Result<string>>
 {
@@ -33,7 +33,7 @@ public class ResendConfirmationHandler(
             user.Email!,
             await userManager.GenerateEmailConfirmationTokenAsync(user));
 
-        await publisher.PublishAsync(message, cancellationToken);
+        await publisher.PublishAsync(message);
         telemetry.MarkEmailResent(user);
 
         return Result.Success("Email de confirmação enviado com sucesso.");

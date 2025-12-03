@@ -57,6 +57,7 @@ public static class TelemetryExtensions
             .WithTracing(tracerProviderBuilder =>
                 tracerProviderBuilder
                     .AddSource(serviceName)
+                    .AddSource("Silverback*")
                     .ConfigureResource(configureResource)
                     .AddAspNetCoreInstrumentation()
                     .AddOtlpExporter(options =>

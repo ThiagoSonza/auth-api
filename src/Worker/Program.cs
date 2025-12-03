@@ -6,7 +6,7 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddConfigurations(builder.Configuration);
 builder.Services.AddTelemetry(builder);
 builder.Services.AddInjectorConfig();
-builder.Services.AddRabbitMq();
+builder.Services.AddKafka();
 
 var app = builder.Build();
 await app.RunAsync();

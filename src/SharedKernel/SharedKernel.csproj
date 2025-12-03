@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Silverback.Integration.Kafka" Version="4.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="Html\ConfirmEmail.html">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

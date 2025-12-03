@@ -1,15 +1,13 @@
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Thiagosza.RabbitMq.Core.Interfaces;
 using Worker.Services;
 
 namespace Worker.ManageUserContext.User.RegisterUser;
 
 public class RegisterUserConsumer(
     IEmailSender emailSender,
-    RegisterUserTelemetry telemetry
-) : IMessageHandler<RegisterUserMessage>
+    RegisterUserTelemetry telemetry)
 {
-    public async Task HandleAsync(RegisterUserMessage message, CancellationToken cancellationToken)
+    public async Task HandleAsync(RegisterUserMessage message)
     {
         telemetry.ReceivedMessage(message);
 
