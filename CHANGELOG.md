@@ -5,6 +5,7 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 ## Índice
 
 - [API](#api)
+  - [5.0.0](#500---2025-12-03)
   - [4.3.0](#430---2025-09-30)
   - [4.2.0](#420---2025-09-29)
   - [4.1.0](#410---2025-08-24)
@@ -15,12 +16,22 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
   - [2.0.0](#200---2025-07-31)
   - [1.0.0](#100---2025-07-31)
 - [Worker](#worker)
+  - [2.0.0](#200---2025-12-03)
   - [1.1.0](#110---2025-09-30)
   - [1.0.0](#100---2025-09-29)
 
 ## API
 
-## [4.3.0] - 2025-09-30
+### [5.0.0] - 2025-12-03
+
+- Removed RabbitMQ service from docker-compose and added Kafka and Kafka UI services.
+- Updated application to use Kafka for messaging instead of RabbitMQ.
+- Created Kafka client configuration extensions and endpoints configurator.
+- Implemented Kafka setup.
+- Updated dependencies to the latest versions for various packages.
+- Refactored message handling to use Silverback for Kafka messaging.
+
+### [4.3.0] - 2025-09-30
 
 - Removed unnecessary project reference to Worker in Api project.
 - Cleaned up InjectorConfig by removing unused email sender services.
@@ -29,7 +40,7 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 - Modified ResendConfirmationEmail and ForgotPassword features to use 'Name' instead of 'UserName'.
 - Added Dockerfile for facilitate containerization.
 
-## [4.2.0] - 2025-09-29
+### [4.2.0] - 2025-09-29
 
 - Updated RegisterUserHandler to include user name and creation date.
 - Modified RegisterUserMessage to include user name.
@@ -40,12 +51,12 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 - Adjusted initial database migration for user and role tables.
 - Added configuration setup for application settings.
 
-## [4.1.0] - 2025-08-24
+### [4.1.0] - 2025-08-24
 
 - Refactor authentication and configuration setup;
 - Enhance error handling and telemetry integration
 
-## [4.0.0] - 2025-08-20
+### [4.0.0] - 2025-08-20
 
 - Created Worker project to handle email notifications for user actions.
 - Implemented consumers for Forgot Password, Register User, and Resend Confirmation emails.
@@ -55,7 +66,7 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 - Enhanced application configuration for messaging settings.
 - Updated application dependencies to support new features and improvements.
 
-## [3.0.0] - 2025-08-18
+### [3.0.0] - 2025-08-18
 
 - Implemented ConfirmMultiFactorTelemetry to track code validation and user status.
 - Added DisableMultiFactorTelemetry for tracking the disabling of two-factor authentication.
@@ -73,7 +84,7 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 - Created RegisterUserTelemetry to monitor user registration events.
 - Updated AppDbContextFactory to support environment-specific configuration.
 
-## [2.1.1] - 2025-08-08
+### [2.1.1] - 2025-08-08
 
 - Atualizados os comandos **DisableMultiFactor** e **EnableMultiFactor** para retornarem resultados detalhados.
 - Aprimorados os endpoints **DisableMultiFactor** e **EnableMultiFactor** com melhor tratamento de respostas e documentação OpenAPI.
@@ -88,7 +99,7 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 - Refatorados o comando e o endpoint **RegisterUser** para retornarem detalhes do registro de usuário.
 - Introduzidas classes de resposta para gerenciamento de funções (roles) e usuários, a fim de padronizar as respostas da API.
 
-## [2.1.0] - 2025-08-01
+### [2.1.0] - 2025-08-01
 
 Segue a tradução do texto:
 
@@ -99,11 +110,11 @@ Segue a tradução do texto:
 - Adicionados arquivos de migração inicial para criação do esquema do banco de dados.
 - Garantido que todos os mapeamentos estejam configurados corretamente para a nova entidade **UserDomain**.
 
-## [2.0.0] - 2025-07-31
+### [2.0.0] - 2025-07-31
 
 -
 
-## [1.0.0] - 2025-07-31
+### [1.0.0] - 2025-07-31
 
 - Configuração inicial da integração com ASP.NET Identity
 - Adicionada funcionalidade de registro e login de usuários
@@ -113,7 +124,16 @@ Segue a tradução do texto:
 
 ## Worker
 
-## [1.1.0] - 2025-09-30
+### [2.0.0] - 2025-12-03
+
+- Removed RabbitMQ service from docker-compose and added Kafka and Kafka UI services.
+- Updated application to use Kafka for messaging instead of RabbitMQ.
+- Created Kafka client configuration extensions and endpoints configurator.
+- Implemented Kafka setup.
+- Updated dependencies to the latest versions for various packages.
+- Refactored message handling to use Silverback for Kafka messaging.
+
+### [1.1.0] - 2025-09-30
 
 - Updated connection strings in appsettings for both Development and Production environments.
 - Updated HTML templates for email confirmations and password resets to improve styling and content.
@@ -121,7 +141,7 @@ Segue a tradução do texto:
 - Introduced OpenTelemetry for better logging and monitoring.
 - Added Dockerfile for facilitate containerization.
 
-## [1.0.0] - 2025-09-29
+### [1.0.0] - 2025-09-29
 
 - Implemented email consumers for user registration, password reset, and email confirmation.
 - Removed obsolete email models and updated email templates to reflect new user data.
