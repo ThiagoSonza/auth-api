@@ -24,7 +24,6 @@ public class GetUserInfoEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("User Registration")
             .WithName("GetUserInfo")
             .WithDescription("Endpoint to retrieve user information")

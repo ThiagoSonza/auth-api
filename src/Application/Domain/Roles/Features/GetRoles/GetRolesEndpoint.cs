@@ -23,7 +23,6 @@ public class GetRolesEndpoint : IEndPoint
 
                 return Results.NotFound("No roles found.");
             })
-            .WithOpenApi()
             .WithTags("Roles")
             .WithName("GetRoles")
             .WithDescription("Endpoint for retrieving all roles")

@@ -25,7 +25,6 @@ public class AuthenticateEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Authentication")
             .WithName("Login")
             .WithDescription("Endpoint for user login")

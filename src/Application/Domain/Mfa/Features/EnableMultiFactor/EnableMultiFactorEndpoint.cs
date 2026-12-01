@@ -24,7 +24,6 @@ public class EnableMultiFactorEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("MFA")
             .WithName("EnableMultiFactor")
             .WithDescription("Endpoint for enabling multi-factor authentication")

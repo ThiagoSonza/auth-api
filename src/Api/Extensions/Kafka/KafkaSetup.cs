@@ -1,3 +1,6 @@
+using Silverback.Configuration;
+using Silverback.Messaging.Configuration;
+
 namespace Api.Extensions.Kafka;
 
 public static class KafkaSetup
@@ -7,7 +10,7 @@ public static class KafkaSetup
         services
             .AddSilverback()
             .WithConnectionToMessageBroker(options => options.AddKafka())
-            .AddEndpointsConfigurator<KafkaEndpointsConfigurator>();
+            .AddBrokerClientsConfigurator<BrokerClientsConfigurator>();
 
         return services;
     }

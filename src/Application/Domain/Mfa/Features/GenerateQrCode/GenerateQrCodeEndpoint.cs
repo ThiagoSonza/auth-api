@@ -24,7 +24,6 @@ public class GenerateQrCodeEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("MFA")
             .WithName("GenerateQrCode")
             .WithDescription("Endpoint for generating a QR code for multi-factor authentication setup")

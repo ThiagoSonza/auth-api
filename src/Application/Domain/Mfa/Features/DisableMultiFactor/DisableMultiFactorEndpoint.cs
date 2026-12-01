@@ -24,7 +24,6 @@ public class DisableMultiFactorEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("MFA")
             .WithName("DisableMultiFactor")
             .WithDescription("Endpoint for disable multi-factor authentication")

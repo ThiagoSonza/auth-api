@@ -5,6 +5,7 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 ## Índice
 
 - [API](#api)
+  - [5.1.0](#510---2026-11-30)
   - [5.0.0](#500---2025-12-03)
   - [4.3.0](#430---2025-09-30)
   - [4.2.0](#420---2025-09-29)
@@ -16,11 +17,21 @@ Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
   - [2.0.0](#200---2025-07-31)
   - [1.0.0](#100---2025-07-31)
 - [Worker](#worker)
+  - [2.1.0](#210---2026-11-30)
   - [2.0.0](#200---2025-12-03)
   - [1.1.0](#110---2025-09-30)
   - [1.0.0](#100---2025-09-29)
 
 ## API
+
+### [5.1.0] - 2026-11-30
+
+- Upgraded the API and shared projects to .NET 10 and updated framework and package dependencies.
+- Refactored Kafka integration to use Silverback broker clients, with JSON producers, acknowledgements, and retry configuration.
+- Updated Swagger and OpenAPI integration for the newer Swashbuckle version.
+- Updated the API container to .NET 10 Alpine Extra and configured the São Paulo timezone and Brazilian Portuguese locale.
+- Added a Kafka health check and configured the API and Worker to wait for the broker to become healthy.
+- Expanded the README with solution architecture, features, local services, and configuration guidance.
 
 ### [5.0.0] - 2025-12-03
 
@@ -123,6 +134,13 @@ Segue a tradução do texto:
 - Melhorias no tratamento de erros e validação
 
 ## Worker
+
+### [2.1.0] - 2026-11-30
+
+- Upgraded the Worker and shared projects to .NET 10 and updated framework and package dependencies.
+- Replaced the Kafka endpoints configurator with Silverback broker-client configuration.
+- Added consumer retry handling and routing of failed messages to Kafka error topics.
+- Updated the Worker runtime stage to .NET 10 Alpine Extra and configured the São Paulo timezone and Brazilian Portuguese locale.
 
 ### [2.0.0] - 2025-12-03
 

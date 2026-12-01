@@ -1,10 +1,10 @@
 using System.Text;
 using Asp.Versioning.ApiExplorer;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
-namespace Api.Extensions;
+namespace Api.Extensions.Swagger;
 
 /// <summary>
 /// Configures the Swagger generation options.

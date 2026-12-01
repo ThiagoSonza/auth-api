@@ -26,7 +26,6 @@ public class ResendConfirmationEmailEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Confirm Email")
             .WithName("ResendConfirmationEmail")
             .WithDescription("Endpoint for resending confirmation email")

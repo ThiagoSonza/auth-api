@@ -25,7 +25,6 @@ public class ResetPasswordEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Credentials")
             .WithName("ResetPassword")
             .WithDescription("Endpoint for resetting a user's password")

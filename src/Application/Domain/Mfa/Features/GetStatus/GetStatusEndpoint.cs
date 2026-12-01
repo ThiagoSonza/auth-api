@@ -15,7 +15,6 @@ public class GetStatusEndpoint : IEndPoint
         var group = app
             .MapGroup(string.Empty)
             .WithTags("MFA")
-            .WithOpenApi()
             .RequireAuthorization();
 
         group.MapGet("/status", async (

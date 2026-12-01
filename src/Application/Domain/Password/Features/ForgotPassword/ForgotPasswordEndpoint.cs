@@ -26,7 +26,6 @@ public class ForgotPasswordEndpoint : IEndPoint
                 return Results.Problem(result.Error?.First());
             })
             .WithTags("Credentials")
-            .WithOpenApi()
             .WithName("ForgotPassword")
             .WithDescription("Endpoint for requesting a password reset")
             .WithSummary("Sends a password reset code to the user's email")

@@ -1,3 +1,5 @@
+using Silverback.Configuration;
+using Silverback.Messaging.Configuration;
 using Worker.Infrastructure.Kafka;
 using Worker.ManageUserContext.Password.ForgotPassword;
 
@@ -10,7 +12,7 @@ public static class KafkaSetup
         services
             .AddSilverback()
             .WithConnectionToMessageBroker(options => options.AddKafka())
-            .AddEndpointsConfigurator<KafkaEndpointsConfigurator>()
+            .AddBrokerClientsConfigurator<BrokerClientsConfigurator>()
             .AddScopedSubscriber<ForgotPasswordConsumer>();
 
         return services;

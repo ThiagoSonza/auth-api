@@ -23,7 +23,6 @@ public class DeleteRoleEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Roles")
             .WithName("DeleteRole")
             .WithDescription("Endpoint for deleting a role")

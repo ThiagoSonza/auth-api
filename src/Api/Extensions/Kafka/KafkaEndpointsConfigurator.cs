@@ -1,36 +1,62 @@
+using System.Reflection;
+using System.Text.Json;
+using Confluent.Kafka;
 using Microsoft.Extensions.Options;
 using SharedKernel;
 using Silverback.Messaging.Configuration;
+using Silverback.Messaging.Configuration.Kafka;
+using Silverback.Messaging.Messages;
 
 namespace Api.Extensions.Kafka;
 
-public class KafkaEndpointsConfigurator(IOptions<AppSettings> settings) : IEndpointsConfigurator
+public class BrokerClientsConfigurator(IOptions<AppSettings> settings) : IBrokerClientsConfigurator
 {
-    private readonly AppSettings settings = settings.Value;
+    private readonly KafkaConfig kafkaConfig = settings.Value.Kafka;
 
-    public void Configure(IEndpointsConfigurationBuilder builder)
+    public void Configure(BrokerClientsConfigurationBuilder builder)
     {
-        var kafkaConfig = settings.Kafka;
-
-        builder.AddKafkaEndpoints(endpoints =>
+        builder.AddKafkaClients(endpoints =>
         {
-            endpoints.Configure(config =>
-            {
-                config.BootstrapServers = kafkaConfig.Connection.BootstrapServers;
-                config.SecurityProtocol = kafkaConfig.Connection.SecurityProtocol;
-            });
+            endpoints.WithBootstrapServers(kafkaConfig.Connection.BootstrapServers);
+            endpoints.WithSecurityProtocol(kafkaConfig.Connection.SecurityProtocol);
+            endpoints.WithAcks(Acks.All);
 
             foreach (var outbound in kafkaConfig.Producers)
             {
-                if (string.IsNullOrEmpty(outbound.Topic) || string.IsNullOrEmpty(outbound.MessageType))
-                    continue;
+                endpoints.AddProducer(producer =>
+                {
+                    producer.WithMessageSendMaxRetries(kafkaConfig.Retry.Tentativas);
+                    producer.WithRetryBackoffMs(kafkaConfig.Retry.TempoEntreTentativasEmSegundos);
+                    producer.WithAcks(Acks.All);
+                    producer.WithMessageTimeoutMs(30000);
 
-                var type = KafkaClientConfigExtensions.GetMessageType(outbound.MessageType);
-                if (type is null)
-                    continue;
+                    var typeMessage = KafkaClientConfigExtensions.GetMessageType(outbound.MessageType)
+                        ?? throw new InvalidOperationException($"Configuração inválida: Tipo {outbound.MessageType} não encontrado.");
 
-                endpoints.AddOutbound(type, ep => ep.ProduceTo(outbound.Topic));
+                    if (typeMessage is null || !typeMessage.IsClass)
+                        throw new InvalidOperationException(
+                            $"O tipo {nameof(producer)} precisa ser uma classe para ser usado como mensagem Kafka.");
+
+                    var method = typeof(BrokerClientsConfigurator)
+                        .GetMethod(nameof(ConfigureProducerForType), BindingFlags.NonPublic | BindingFlags.Static);
+
+                    method!
+                        .MakeGenericMethod(typeMessage)
+                        .Invoke(null, [producer, outbound.Topic]);
+                });
             }
         });
+    }
+
+    private static void ConfigureProducerForType<TMessage>(
+        KafkaProducerConfigurationBuilder producer,
+        string topicName) where TMessage : class
+    {
+        producer.Produce<IEnvelope<TMessage>>(endpoint => endpoint
+            .ProduceTo(topicName)
+            .DisableMessageValidation()
+            .SerializeAsJson(serializer =>
+                serializer.Configure(opt => opt.PropertyNamingPolicy = JsonNamingPolicy.CamelCase))
+        );
     }
 }

@@ -4,7 +4,7 @@ namespace Api.Extensions;
 
 public static class LoggingSetup
 {
-    public static IServiceCollection AddHttpLogging(this IServiceCollection services)
+    public static IServiceCollection AddCustomHttpLogging(this IServiceCollection services)
     {
         return services.AddHttpLogging(c =>
         {

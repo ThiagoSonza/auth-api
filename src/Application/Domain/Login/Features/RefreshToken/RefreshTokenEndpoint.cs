@@ -24,7 +24,6 @@ public class RefreshTokenEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Authentication")
             .WithName("RefreshToken")
             .WithDescription("Endpoint for refreshing JWT token")

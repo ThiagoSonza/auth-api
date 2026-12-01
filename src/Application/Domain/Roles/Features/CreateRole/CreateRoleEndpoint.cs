@@ -24,7 +24,6 @@ public class CreateRoleEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Roles")
             .WithName("CreateRole")
             .WithDescription("Endpoint for creating a new role")

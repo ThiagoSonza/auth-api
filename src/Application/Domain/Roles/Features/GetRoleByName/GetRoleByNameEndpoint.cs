@@ -23,7 +23,6 @@ public class GetRoleByNameEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Roles")
             .WithName("GetRoleByName")
             .WithDescription("Endpoint for retrieving a role by name")

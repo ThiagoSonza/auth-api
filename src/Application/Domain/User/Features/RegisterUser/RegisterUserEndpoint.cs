@@ -25,7 +25,6 @@ public class RegisterUserEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("User Registration")
             .WithName("RegisterUser")
             .WithDescription("Endpoint to register a new user")

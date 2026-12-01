@@ -25,7 +25,6 @@ public class ConfirmMultiFactorEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("MFA")
             .WithName("ConfirmMultiFactor")
             .WithDescription("Endpoint for confirming multi-factor authentication")

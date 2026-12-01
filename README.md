@@ -1,20 +1,64 @@
 # Auth.API
 
-**Auth.API** é uma Web API desenvolvida em .NET 8 com o propósito de centralizar os processos de **autenticação** e **autorização** das aplicações da companhia.  
-Ela atua como um ponto único de controle de identidade, garantindo segurança, consistência e facilidade de integração entre os diversos serviços internos.
+Auth.API é uma API de identidade e autenticação para aplicações internas. A solution separa a API HTTP do processamento em background e organiza os casos de uso por domínio.
 
-Este projeto foi idealizado para atender aos requisitos de escalabilidade, modularidade e modernização da arquitetura, adotando práticas contemporâneas como uso de Minimal APIs e versionamento nativo de endpoints.
+## Funcionalidades
 
-## ✨ Principais Características
+- **Autenticação**: login com JWT e renovação de tokens.
+- **Identidade de usuários**: cadastro, consulta de informações e confirmação de e-mail.
+- **Segurança de conta**: recuperação e redefinição de senha, além de autenticação multifator (MFA).
+- **Autorização**: políticas baseadas em claims e roles.
+- **Gerenciamento de roles**: criação, consulta e exclusão de roles.
+- **Mensageria assíncrona**: a API publica eventos no Kafka para processamento pelo Worker. No estado atual, somente `ForgotPasswordConsumer` está explicitamente registrado; confirme o registro dos demais consumidores antes de considerar todos os fluxos ativos.
+- **Persistência**: ASP.NET Core Identity e Entity Framework Core com SQL Server.
+- **Observabilidade**: logs, métricas e traces instrumentados com OpenTelemetry.
 
-- 🔹 **Minimal APIs**: estrutura baseada em minimal endpoints para uma implementação mais enxuta, direta e de fácil manutenção.
-- 🔹 **Versionamento de API**: suporte nativo ao versionamento via cabeçalhos HTTP, permitindo a evolução contínua da API sem impacto direto nos consumidores.
-- 🔹 **Pacotes reutilizáveis**:
-  - [`Thiagosza.RabbitMq.Core`](https://www.nuget.org/packages/Thiagosza.RabbitMq.Core): abstração para integração com RabbitMQ, facilitando a publicação e consumo de eventos.
-  - [`Thiagosza.Mediator.Core`](https://www.nuget.org/packages/Thiagosza.Mediator.Core): encapsula a lógica de orquestração de comandos e queries com base no padrão CQRS usando MediatR.
-- 🔹 **Autenticação baseada em JWT**: emissão de tokens de acesso com suporte a refresh tokens e validações robustas.
-- 🔹 **Autorização via claims e roles**: controle granular de permissões com base no perfil do usuário e regras de negócio específicas.
-- 🔹 **Modularização e injeção de dependência limpa**: organização por domínios e responsabilidades, promovendo alta coesão e baixo acoplamento.
-- 🔹 **Telemetria integrada**: geração e exposição de logs, métricas e traces distribuídos para observabilidade completa da aplicação, permitindo análise de performance, rastreamento de chamadas e diagnóstico de falhas.
+## Arquitetura da solution
 
----
+| Projeto        | Responsabilidade                                                                      |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `Api`          | Inicialização da API HTTP, configuração e documentação Swagger.                       |
+| `Application`  | Casos de uso, endpoints e infraestrutura de aplicação, incluindo o contexto do banco. |
+| `Domain`       | Modelo de domínio.                                                                    |
+| `SharedKernel` | Tipos e configurações compartilhados entre projetos.                                  |
+| `Worker`       | Consumo de mensagens Kafka e processamento em background, incluindo envio de e-mails. |
+
+Os endpoints são organizados por domínio e mapeados pela API a partir das implementações de `IEndPoint`.
+
+## Versionamento e Swagger
+
+As rotas usam versionamento por segmento de URL, no formato `/api/v{version}`. A versão 1 está marcada como obsoleta e a versão 2 está configurada na API.
+
+Com a API em execução na porta local `5000`, a interface do Swagger fica disponível em:
+
+<http://localhost:5000/swagger>
+
+## Ambiente local
+
+A solution declara `net10.0`; portanto, para compilar os projetos localmente, é necessário o SDK do .NET 10.
+
+O Docker Compose define serviços locais para SQL Server, Kafka, Kafka UI, MailHog e componentes de observabilidade. Para iniciar a stack e construir API e Worker:
+
+```powershell
+docker compose up --build
+```
+
+Principais portas publicadas pelo Compose:
+
+| Serviço    | Endereço local           |
+| ---------- | ------------------------ |
+| API        | <http://localhost:5000>  |
+| Kafka      | `localhost:9092`         |
+| Kafka UI   | <http://localhost:58080> |
+| SQL Server | `localhost:1433`         |
+| MailHog    | <http://localhost:8025>  |
+| Grafana    | <http://localhost:3000>  |
+| Prometheus | <http://localhost:9090>  |
+
+## Configuração
+
+As configurações de desenvolvimento ficam nos arquivos `appsettings*.json` da API e do Worker. Elas incluem conexão com o SQL Server, JWT, SMTP, Kafka e o endpoint do OpenTelemetry Collector.
+
+Os nomes `database`, `smtp`, `kafka-identity` e `collector` são endereços usados na rede do Docker Compose. Ao executar a API ou o Worker diretamente no host, configure endereços acessíveis pelo host e ajuste as demais opções de acordo com o ambiente.
+
+Não use segredos de desenvolvimento em ambientes compartilhados ou de produção. Forneça chaves JWT, senhas e credenciais por variáveis de ambiente, secret stores ou mecanismo equivalente, em vez de registrá-las no repositório.

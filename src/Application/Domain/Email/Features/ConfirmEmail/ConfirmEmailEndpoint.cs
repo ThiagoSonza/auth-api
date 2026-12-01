@@ -24,7 +24,6 @@ public class ConfirmEmailEndpoint : IEndPoint
 
                 return Results.Problem(result.Error?.First());
             })
-            .WithOpenApi()
             .WithTags("Confirm Email")
             .WithName("ConfirmEmail")
             .WithDescription("Endpoint for confirming user email addresses")
