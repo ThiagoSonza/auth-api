@@ -55,6 +55,22 @@ Principais portas publicadas pelo Compose:
 | Grafana    | <http://localhost:3000>  |
 | Prometheus | <http://localhost:9090>  |
 
+### Criar ou atualizar o banco de dados
+
+Com o SQL Server em execução, aplique as migrations existentes para criar ou atualizar o banco:
+
+```powershell
+Set-Location .\src\Application
+$env:DOTNET_ENVIRONMENT = "Development"
+
+dotnet ef database update `
+  --project .\Application.csproj `
+  --startup-project ..\Api\Api.csproj `
+  --context AppDbContext
+```
+
+Execute o comando a partir da raiz do repositório. A factory do `AppDbContext` carrega as configurações de desenvolvimento da API. Para usar outro ambiente, ajuste `DOTNET_ENVIRONMENT`.
+
 ## Configuração
 
 As configurações de desenvolvimento ficam nos arquivos `appsettings*.json` da API e do Worker. Elas incluem conexão com o SQL Server, JWT, SMTP, Kafka e o endpoint do OpenTelemetry Collector.
