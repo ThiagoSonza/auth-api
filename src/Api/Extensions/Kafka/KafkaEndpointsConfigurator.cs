@@ -52,7 +52,7 @@ public class BrokerClientsConfigurator(IOptions<AppSettings> settings) : IBroker
         KafkaProducerConfigurationBuilder producer,
         string topicName) where TMessage : class
     {
-        producer.Produce<IEnvelope<TMessage>>(endpoint => endpoint
+        producer.Produce<TMessage>(endpoint => endpoint
             .ProduceTo(topicName)
             .DisableMessageValidation()
             .SerializeAsJson(serializer =>
